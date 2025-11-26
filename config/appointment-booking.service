@@ -1,0 +1,21 @@
+[Unit]
+Description=Appointment Booking System
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/appointment-booking
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=10
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+# Output to syslog
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=appointment-booking
+
+[Install]
+WantedBy=multi-user.target

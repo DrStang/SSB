@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol Redirect - Appointment Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Connection Issue Detected</h1>
+        <p>It looks like you're trying to access the server with HTTPS, but our server is running on HTTP.</p>
+        
+        <div class="info">
+            <strong>What happened?</strong><br>
+            • Your browser is trying to use HTTPS (secure)<br>
+            • Our server is running on HTTP (standard)<br>
+            • This causes a protocol mismatch error<br><br>
+            
+            <strong>Solution:</strong><br>
+            Click the button below to access the HTTP version.
+        </div>
+        
+        <a href="" id="httpLink" class="btn">🌐 Go to HTTP Version</a>
+        <br>
+        <a href="" id="adminHttpLink" class="btn">⚙️ Admin Panel (HTTP)</a>
+        
+        <script>
+            const hostname = window.location.hostname;
+            const port = window.location.port || '3000';
+            document.getElementById('httpLink').href = `http://${hostname}:${port}`;
+            document.getElementById('adminHttpLink').href = `http://${hostname}:${port}/admin`;
+            
+            // Auto-redirect after 3 seconds
+            setTimeout(() => {
+                window.location.href = `http://${hostname}:${port}`;
+            }, 3000);
+        </script>
+        
+        <p style="margin-top: 30px; font-size: 14px; opacity: 0.8;">
+            Auto-redirecting in 3 seconds...
+        </p>
+    </div>
+</body>
+</html>
